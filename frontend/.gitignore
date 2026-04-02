@@ -1,0 +1,24 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Build
+.nuxt
+dist
+.output
+
+# Runtime
+.DS_Store
+*.log
+.vscode
+.idea
+
+# Misc
+.cache
+.turbo

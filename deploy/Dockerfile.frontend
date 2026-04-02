@@ -1,0 +1,27 @@
+FROM node:20-alpine AS builder
+
+# Build-time arguments (injected by Cloud Build or docker build --build-arg)
+ARG SUPABASE_URL=https://localhost:3000
+ARG SUPABASE_ANON_KEY=
+ARG BACKEND_URL=http://localhost:8080
+
+WORKDIR /app
+COPY frontend/package*.json ./
+RUN npm ci
+
+COPY frontend/ .
+
+# Pass args as env vars to npm build
+ENV SUPABASE_URL=$SUPABASE_URL
+ENV SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY
+ENV NUXT_PUBLIC_API_BASE=$BACKEND_URL
+
+RUN npm run build
+
+# Runtime stage (no build args needed)
+FROM node:20-alpine
+WORKDIR /app
+COPY --from=builder /app/.output ./
+ENV PORT=3000
+EXPOSE 3000
+CMD ["node", "server/index.mjs"]

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up | Thai Stock Research</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error": "#ffb4ab",
+                        "secondary-fixed": "#d4e4fa",
+                        "inverse-primary": "#00696e",
+                        "on-secondary-fixed-variant": "#39485a",
+                        "surface-tint": "#00dce5",
+                        "on-tertiary-container": "#006f4c",
+                        "surface-container-low": "#131b2e",
+                        "on-primary": "#003739",
+                        "surface-container-high": "#222a3d",
+                        "surface-bright": "#31394d",
+                        "surface-variant": "#2d3449",
+                        "outline": "#849495",
+                        "inverse-on-surface": "#283044",
+                        "surface-container": "#171f33",
+                        "surface": "#0b1326",
+                        "on-secondary-container": "#a7b6cc",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-container-lowest": "#060e20",
+                        "on-secondary-fixed": "#0d1c2d",
+                        "on-secondary": "#233143",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#002021",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#eafff0",
+                        "surface-dim": "#0b1326",
+                        "primary-container": "#00f5ff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "tertiary-container": "#69f6b9",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-tertiary": "#003824",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "outline-variant": "#3a494a",
+                        "on-primary-container": "#006c71",
+                        "on-surface": "#dae2fd",
+                        "inverse-surface": "#dae2fd",
+                        "on-primary-fixed-variant": "#004f53",
+                        "surface-container-highest": "#2d3449",
+                        "secondary": "#b9c8de",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#00dce5",
+                        "on-tertiary-fixed": "#002113",
+                        "primary": "#e9feff",
+                        "primary-fixed": "#63f7ff",
+                        "background": "#0b1326",
+                        "on-background": "#dae2fd",
+                        "secondary-container": "#39485a",
+                        "on-surface-variant": "#b9caca"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            font-family: 'Manrope', sans-serif;
+        }
+        .glass-card {
+            background: rgba(45, 52, 73, 0.4);
+            backdrop-filter: blur(12px);
+        }
+        .neon-glow {
+            box-shadow: 0px 24px 48px rgba(0, 220, 229, 0.06);
+        }
+        .cta-gradient {
+            background: linear-gradient(135deg, #00dce5 0%, #4edea3 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Desktop specific scaling */
+        @media (min-width: 1920px) {
+            .desktop-container {
+                max-width: 480px;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-center items-center relative overflow-hidden bg-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Ambient Background Elements -->
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-surface-tint opacity-5 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-tertiary-fixed-dim opacity-5 blur-[120px] rounded-full"></div>
+<!-- Main Container -->
+<main class="w-full desktop-container max-w-md px-6 py-12 relative z-10 flex flex-col justify-center min-h-[1080px]">
+<!-- Brand Identity -->
+<header class="text-center mb-10 xl:mb-12">
+<div class="inline-flex items-center justify-center mb-6 p-4 rounded-xl bg-surface-container-high neon-glow">
+<span class="material-symbols-outlined text-primary-fixed-dim text-4xl" data-icon="account_balance">account_balance</span>
+</div>
+<h1 class="font-headline text-3xl xl:text-4xl font-bold tracking-tight text-primary mb-3">Thai Stock Research</h1>
+<p class="font-body text-on-surface-variant text-sm tracking-widest uppercase">The Silent Architect</p>
+</header>
+<!-- Signup Card -->
+<div class="glass-card p-8 xl:p-10 rounded-xl neon-glow border border-outline-variant/10">
+<form class="space-y-6 xl:space-y-8">
+<!-- Username Field -->
+<div class="space-y-2">
+<label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant" for="username">Username</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant py-3.5 px-0 text-on-surface placeholder:text-outline/40 focus:ring-0 focus:border-primary-container transition-all duration-300" id="username" name="username" placeholder="Enter your username" type="text"/>
+</div>
+</div>
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant" for="email">Email Address</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant py-3.5 px-0 text-on-surface placeholder:text-outline/40 focus:ring-0 focus:border-primary-container transition-all duration-300" id="email" name="email" placeholder="name@vault.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant" for="password">Password</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant py-3.5 px-0 text-on-surface placeholder:text-outline/40 focus:ring-0 focus:border-primary-container transition-all duration-300" id="password" name="password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Confirm Password Field -->
+<div class="space-y-2">
+<label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant" for="confirm-password">Confirm Password</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant py-3.5 px-0 text-on-surface placeholder:text-outline/40 focus:ring-0 focus:border-primary-container transition-all duration-300" id="confirm-password" name="confirm-password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full cta-gradient text-on-primary-fixed font-headline font-bold py-4.5 px-6 rounded-lg tracking-[0.2em] uppercase text-sm hover:opacity-90 active:scale-[0.98] transition-all duration-200 mt-6 xl:mt-8 shadow-lg shadow-surface-tint/10" type="submit">
+                    CREATE ACCOUNT
+                </button>
+</form>
+<!-- Secondary Action -->
+<div class="mt-10 text-center">
+<a class="text-xs font-label tracking-widest text-secondary hover:text-primary-container transition-colors duration-300" href="#">
+                    ALREADY HAVE AN ACCOUNT? LOGIN
+                </a>
+</div>
+</div>
+<!-- System Status Footer -->
+<footer class="mt-12 xl:mt-16 flex flex-col items-center gap-6">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="text-[11px] font-label text-on-tertiary-container uppercase tracking-widest">Vault Encrypted</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span>
+<span class="text-[11px] font-label text-on-primary-container uppercase tracking-widest">Systems Active</span>
+</div>
+</div>
+<p class="text-[10px] font-label text-outline/30 uppercase tracking-[0.25em] px-10 py-2.5 border border-outline-variant/10 rounded-full">
+                © 2024 Thai Stock Research
+            </p>
+</footer>
+</main>
+<!-- Aesthetic Decorative Corner Text -->
+<div class="fixed top-12 left-12 hidden 2xl:block">
+<span class="text-[11px] font-label text-outline/20 uppercase tracking-[0.5em] rotate-90 origin-left">Protocol_v.4.01</span>
+</div>
+<div class="fixed bottom-12 right-12 hidden 2xl:block">
+<span class="text-[11px] font-label text-outline/20 uppercase tracking-[0.5em]">Auth_Sequence_Initiated</span>
+</div>
+</body></html>

@@ -1,0 +1,62 @@
+steps:
+  # Build images
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'asia-southeast1-docker.pkg.dev/$PROJECT_ID/stock/frontend', '-f', 'deploy/Dockerfile.frontend', '.']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'asia-southeast1-docker.pkg.dev/$PROJECT_ID/stock/backend', '-f', 'deploy/Dockerfile.backend', '.']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'asia-southeast1-docker.pkg.dev/$PROJECT_ID/stock/worker', '-f', 'deploy/Dockerfile.worker', '.']
+
+  # Push images
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'asia-southeast1-docker.pkg.dev/$PROJECT_ID/stock/frontend']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'asia-southeast1-docker.pkg.dev/$PROJECT_ID/stock/backend']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'asia-southeast1-docker.pkg.dev/$PROJECT_ID/stock/worker']
+
+  # Deploy frontend
+  - name: 'gcr.io/cloud-builders/gcloud'
+    args:
+      - run
+      - deploy
+      - frontend
+      - --image=asia-southeast1-docker.pkg.dev/$PROJECT_ID/stock/frontend
+      - --region=asia-southeast1
+      - --allow-unauthenticated
+      - --set-env-vars=SUPABASE_URL=$$SUPABASE_URL,SUPABASE_ANON_KEY=$$SUPABASE_ANON_KEY,NUXT_PUBLIC_API_BASE=$$BACKEND_URL
+
+  # Deploy backend
+  - name: 'gcr.io/cloud-builders/gcloud'
+    args:
+      - run
+      - deploy
+      - backend
+      - --image=asia-southeast1-docker.pkg.dev/$PROJECT_ID/stock/backend
+      - --region=asia-southeast1
+      - --no-allow-unauthenticated
+      - --vpc-connector=stock-connector
+      - --set-secrets=SUPABASE_URL=SUPABASE_URL:latest,SUPABASE_SERVICE_ROLE_KEY=SUPABASE_SERVICE_ROLE_KEY:latest,REDIS_URL=REDIS_URL:latest,CRON_SECRET=CRON_SECRET:latest,GCS_BUCKET_NAME=GCS_BUCKET_NAME:latest,SUPABASE_JWT_SECRET=SUPABASE_JWT_SECRET:latest,RESEND_API_KEY=RESEND_API_KEY:latest,EMAIL_FROM=EMAIL_FROM:latest
+
+  # Deploy worker (as Cloud Run Jobs instead of service)
+  # ⚠️ NOTE: This requires redesign — Cloud Run service is unsuitable for Celery worker
+  # TODO: Migrate to Cloud Run Jobs or GKE
+  - name: 'gcr.io/cloud-builders/gcloud'
+    args:
+      - run
+      - jobs
+      - create
+      - worker
+      - --image=asia-southeast1-docker.pkg.dev/$PROJECT_ID/stock/worker
+      - --region=asia-southeast1
+      - --vpc-connector=stock-connector
+      - --set-env-vars=MAX_CONCURRENT_SCRAPERS=5,SCRAPER_DELAY_SECONDS=1.5
+      - --set-secrets=SUPABASE_URL=SUPABASE_URL:latest,SUPABASE_SERVICE_ROLE_KEY=SUPABASE_SERVICE_ROLE_KEY:latest,REDIS_URL=REDIS_URL:latest,RESEND_API_KEY=RESEND_API_KEY:latest,EMAIL_FROM=EMAIL_FROM:latest,GCS_BUCKET_NAME=GCS_BUCKET_NAME:latest
+      - --parallelism=1
+      - --task-timeout=3600s
+      - || echo "Job may already exist, update instead"
+
+images:
+  - 'asia-southeast1-docker.pkg.dev/$PROJECT_ID/stock/frontend'
+  - 'asia-southeast1-docker.pkg.dev/$PROJECT_ID/stock/backend'
+  - 'asia-southeast1-docker.pkg.dev/$PROJECT_ID/stock/worker'

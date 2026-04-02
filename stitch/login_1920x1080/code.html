@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thai Stock Research - Authorize Access</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error": "#ffb4ab",
+              "secondary-fixed": "#d4e4fa",
+              "inverse-primary": "#00696e",
+              "on-secondary-fixed-variant": "#39485a",
+              "surface-tint": "#00dce5",
+              "on-tertiary-container": "#006f4c",
+              "surface-container-low": "#131b2e",
+              "on-primary": "#003739",
+              "surface-container-high": "#222a3d",
+              "surface-bright": "#31394d",
+              "surface-variant": "#2d3449",
+              "outline": "#849495",
+              "inverse-on-surface": "#283044",
+              "surface-container": "#171f33",
+              "surface": "#0b1326",
+              "on-secondary-container": "#a7b6cc",
+              "on-tertiary-fixed-variant": "#005236",
+              "surface-container-lowest": "#060e20",
+              "on-secondary-fixed": "#0d1c2d",
+              "on-secondary": "#233143",
+              "error-container": "#93000a",
+              "on-primary-fixed": "#002021",
+              "on-error-container": "#ffdad6",
+              "tertiary": "#eafff0",
+              "surface-dim": "#0b1326",
+              "primary-container": "#00f5ff",
+              "tertiary-fixed": "#6ffbbe",
+              "tertiary-container": "#69f6b9",
+              "tertiary-fixed-dim": "#4edea3",
+              "on-tertiary": "#003824",
+              "secondary-fixed-dim": "#b9c8de",
+              "outline-variant": "#3a494a",
+              "on-primary-container": "#006c71",
+              "on-surface": "#dae2fd",
+              "inverse-surface": "#dae2fd",
+              "on-primary-fixed-variant": "#004f53",
+              "surface-container-highest": "#2d3449",
+              "secondary": "#b9c8de",
+              "on-error": "#690005",
+              "primary-fixed-dim": "#00dce5",
+              "on-tertiary-fixed": "#002113",
+              "primary": "#e9feff",
+              "primary-fixed": "#63f7ff",
+              "background": "#0b1326",
+              "on-background": "#dae2fd",
+              "secondary-container": "#39485a",
+              "on-surface-variant": "#b9caca"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .bioluminescent-gradient {
+            background: linear-gradient(135deg, #00dce5 0%, #4edea3 100%);
+        }
+        .glass-panel {
+            background: rgba(45, 52, 73, 0.6);
+            backdrop-filter: blur(12px);
+        }
+        .subtle-glow {
+            box-shadow: 0px 0px 40px rgba(0, 220, 229, 0.1);
+        }
+        @media (min-width: 1920px) {
+            .hd-optimized-container {
+                max-width: 520px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col relative overflow-hidden">
+<!-- Background Atmospheric Elements -->
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute -top-[10%] -left-[5%] w-[70%] h-[70%] bg-surface-tint opacity-5 blur-[160px] rounded-full"></div>
+<div class="absolute -bottom-[10%] -right-[5%] w-[60%] h-[60%] bg-tertiary-fixed-dim opacity-5 blur-[160px] rounded-full"></div>
+</div>
+<main class="flex-grow flex flex-col items-center justify-center p-8 z-10 relative">
+<div class="w-full hd-optimized-container mx-auto">
+<!-- Brand Identity -->
+<div class="text-center mb-16 scale-110 2xl:scale-125 transition-transform">
+<div class="inline-flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary-container text-5xl" data-icon="shield_lock" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+</div>
+<h1 class="font-headline text-3xl font-bold tracking-[0.15em] text-primary uppercase mb-2">Thai Stock Research</h1>
+<p class="font-label text-sm tracking-[0.3em] text-on-surface-variant/80 uppercase">© 2025 pcnt</p>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-container-low p-10 2xl:p-12 rounded-xl subtle-glow border border-primary-container/10">
+<div class="mb-10">
+<h2 class="font-headline text-2xl font-medium text-on-surface mb-3">Thai Stock Research</h2>
+<p class="text-on-surface-variant text-base font-light opacity-80">The Silent Architect: Secure Gateway</p>
+</div>
+<form action="#" class="space-y-8" method="POST">
+<!-- Email Field -->
+<div class="space-y-3">
+<label class="font-label text-[11px] uppercase tracking-[0.25em] text-on-surface-variant/70 ml-1" for="username">Email / Username</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant px-5 py-4 text-on-surface font-headline text-base tracking-tight focus:ring-0 focus:border-primary-container focus:bg-surface-container transition-all placeholder:text-outline/30" id="username" name="username" placeholder="ENTER IDENTIFIER" type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 opacity-30 group-focus-within:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-lg" data-icon="person">person</span>
+</div>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-3">
+<div class="flex justify-between items-center ml-1">
+<label class="font-label text-[11px] uppercase tracking-[0.25em] text-on-surface-variant/70" for="password">Password</label>
+<a class="font-label text-[11px] uppercase tracking-[0.2em] text-primary-fixed-dim hover:text-primary transition-colors" href="#">Lost Key?</a>
+</div>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant px-5 py-4 text-on-surface font-headline text-base tracking-tight focus:ring-0 focus:border-primary-container focus:bg-surface-container transition-all placeholder:text-outline/30" id="password" name="password" placeholder="••••••••••••" type="password"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 opacity-30 group-focus-within:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-lg" data-icon="key">key</span>
+</div>
+</div>
+</div>
+<!-- Login Button -->
+<div class="pt-6">
+<button class="w-full bioluminescent-gradient text-on-primary-fixed font-headline font-bold text-sm tracking-[0.25em] py-5 rounded shadow-[0_8px_24px_rgba(0,220,229,0.2)] hover:shadow-[0_16px_32px_rgba(0,220,229,0.3)] active:scale-[0.98] transition-all uppercase" type="submit">
+                            AUTHORIZE ACCESS
+                        </button>
+</div>
+<!-- Additional Actions -->
+<div class="flex items-center justify-between pt-4">
+<div class="flex items-center">
+<input class="w-4 h-4 rounded-sm bg-surface-container border-outline-variant text-primary-container focus:ring-primary-container focus:ring-offset-surface" id="remember" type="checkbox"/>
+<label class="ml-3 font-label text-[11px] uppercase tracking-[0.2em] text-on-surface-variant/80 cursor-pointer" for="remember">Stay Authenticated</label>
+</div>
+</div>
+</form>
+</div>
+<!-- Global Footer Placeholder -->
+<footer class="mt-20 text-center">
+<p class="font-label text-[11px] uppercase tracking-[0.4em] text-on-surface-variant/30">
+                    © 2024 Thai Stock Research. The Silent Architect.
+                </p>
+<div class="flex justify-center gap-10 mt-6">
+<a class="font-label text-[11px] uppercase tracking-[0.2em] text-on-surface-variant/50 hover:text-primary-container transition-colors" href="#">Privacy Policy</a>
+<a class="font-label text-[11px] uppercase tracking-[0.2em] text-on-surface-variant/50 hover:text-primary-container transition-colors" href="#">Terms</a>
+<a class="font-label text-[11px] uppercase tracking-[0.2em] text-on-surface-variant/50 hover:text-primary-container transition-colors" href="#">Support</a>
+</div>
+</footer>
+</div>
+</main>
+<!-- Aesthetic Decorative Corner Pieces - Enlarged for 1080p -->
+<div class="absolute top-10 left-10 w-20 h-20 border-t-2 border-l-2 border-primary-container/15 pointer-events-none"></div>
+<div class="absolute top-10 right-10 w-20 h-20 border-t-2 border-r-2 border-primary-container/15 pointer-events-none"></div>
+<div class="absolute bottom-10 left-10 w-20 h-20 border-b-2 border-l-2 border-primary-container/15 pointer-events-none"></div>
+<div class="absolute bottom-10 right-10 w-20 h-20 border-b-2 border-r-2 border-primary-container/15 pointer-events-none"></div>
+<!-- Additional HD Accent Elements -->
+<div class="absolute top-1/2 left-8 -translate-y-1/2 w-px h-32 bg-gradient-to-b from-transparent via-primary-container/10 to-transparent pointer-events-none hidden 2xl:block"></div>
+<div class="absolute top-1/2 right-8 -translate-y-1/2 w-px h-32 bg-gradient-to-b from-transparent via-primary-container/10 to-transparent pointer-events-none hidden 2xl:block"></div>
+</body></html>

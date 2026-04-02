@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=393, height=873, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#00f5ff",
+              "outline-variant": "#3a494a",
+              "on-secondary-fixed-variant": "#39485a",
+              "surface-container-highest": "#2d3449",
+              "on-surface-variant": "#b9caca",
+              "surface-container-low": "#131b2e",
+              "error-container": "#93000a",
+              "on-surface": "#dae2fd",
+              "on-tertiary-fixed": "#002113",
+              "surface-container": "#171f33",
+              "background": "#0b1326",
+              "primary-fixed": "#63f7ff",
+              "on-primary-container": "#006c71",
+              "tertiary-fixed-dim": "#4edea3",
+              "surface-dim": "#0b1326",
+              "surface-tint": "#00dce5",
+              "on-background": "#dae2fd",
+              "secondary": "#b9c8de",
+              "error": "#ffb4ab",
+              "on-primary-fixed-variant": "#004f53",
+              "secondary-fixed-dim": "#b9c8de",
+              "surface-container-lowest": "#060e20",
+              "on-secondary": "#233143",
+              "primary-fixed-dim": "#00dce5",
+              "on-tertiary-container": "#006f4c",
+              "inverse-surface": "#dae2fd",
+              "on-primary": "#003739",
+              "on-tertiary-fixed-variant": "#005236",
+              "on-secondary-container": "#a7b6cc",
+              "surface-bright": "#31394d",
+              "inverse-on-surface": "#283044",
+              "tertiary-fixed": "#6ffbbe",
+              "on-secondary-fixed": "#0d1c2d",
+              "secondary-container": "#39485a",
+              "tertiary-container": "#69f6b9",
+              "surface-container-high": "#222a3d",
+              "inverse-primary": "#00696e",
+              "primary": "#e9feff",
+              "tertiary": "#eafff0",
+              "surface-variant": "#2d3449",
+              "secondary-fixed": "#d4e4fa",
+              "outline": "#849495",
+              "on-error-container": "#ffdad6",
+              "on-primary-fixed": "#002021",
+              "surface": "#0b1326",
+              "on-tertiary": "#003824",
+              "on-error": "#690005"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-mesh {
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 245, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(78, 222, 163, 0.05) 0%, transparent 40%);
+        }
+        .tonal-recess {
+            background: linear-gradient(180deg, #131b2e 0%, #0b1326 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- Background Decoration -->
+<div class="fixed inset-0 bg-mesh z-0 pointer-events-none"></div>
+<div class="fixed top-[-10%] right-[-10%] w-[300px] h-[300px] bg-primary-container/10 blur-[120px] rounded-full"></div>
+<div class="fixed bottom-[-5%] left-[-5%] w-[250px] h-[250px] bg-tertiary-fixed-dim/5 blur-[100px] rounded-full"></div>
+<!-- Main Canvas -->
+<main class="relative z-10 w-[393px] h-[873px] flex flex-col items-center px-8 pt-20 pb-12 overflow-y-auto">
+<!-- Header Section -->
+<header class="w-full text-center mb-12">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-surface-container-high mb-6 shadow-[0px_24px_48px_rgba(0,220,229,0.06)] border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary-container text-3xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<h1 class="font-headline text-3xl font-bold tracking-tight text-primary uppercase">Thai Stock Research</h1>
+<p class="font-body text-secondary mt-2 text-sm opacity-80">Access institutional-grade market insights</p>
+</header>
+<!-- Signup Container -->
+<section class="w-full bg-surface-variant/40 backdrop-blur-xl rounded-full p-8 shadow-[0px_24px_48px_rgba(0,0,0,0.4)] border border-outline-variant/15">
+<form class="space-y-6" onsubmit="return false;">
+<!-- Username Field -->
+<div class="space-y-2">
+<label class="text-[10px] font-medium tracking-widest uppercase text-secondary/70 ml-1">Username</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant/30 py-3 px-1 text-on-surface placeholder:text-on-secondary-fixed-variant focus:ring-0 focus:border-primary-container transition-all outline-none text-sm" placeholder="investor_01" type="text"/>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-secondary-fixed-variant group-focus-within:text-primary-container text-lg" data-icon="person">person</span>
+</div>
+</div>
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="text-[10px] font-medium tracking-widest uppercase text-secondary/70 ml-1">Email Address</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant/30 py-3 px-1 text-on-surface placeholder:text-on-secondary-fixed-variant focus:ring-0 focus:border-primary-container transition-all outline-none text-sm" placeholder="terminal@ledger.com" type="email"/>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-secondary-fixed-variant group-focus-within:text-primary-container text-lg" data-icon="mail">mail</span>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<label class="text-[10px] font-medium tracking-widest uppercase text-secondary/70 ml-1">Password</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant/30 py-3 px-1 text-on-surface placeholder:text-on-secondary-fixed-variant focus:ring-0 focus:border-primary-container transition-all outline-none text-sm" placeholder="••••••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-secondary-fixed-variant group-focus-within:text-primary-container text-lg" data-icon="lock">lock</span>
+</div>
+</div>
+<!-- Confirm Password Field -->
+<div class="space-y-2">
+<label class="text-[10px] font-medium tracking-widest uppercase text-secondary/70 ml-1">Confirm Password</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant/30 py-3 px-1 text-on-surface placeholder:text-on-secondary-fixed-variant focus:ring-0 focus:border-primary-container transition-all outline-none text-sm" placeholder="••••••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-secondary-fixed-variant group-focus-within:text-primary-container text-lg" data-icon="verified_user">verified_user</span>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full mt-8 py-4 bg-gradient-to-br from-primary-fixed-dim to-tertiary-fixed-dim text-on-primary-fixed font-bold tracking-tight rounded-xl shadow-[0px_12px_24px_rgba(0,220,229,0.15)] active:scale-95 transition-transform font-headline">
+                    CREATE ACCOUNT
+                </button>
+</form>
+<div class="mt-8 pt-6 border-t border-outline-variant/10 text-center">
+<p class="text-xs text-secondary/60">Already have an account? <a class="text-primary-container font-medium hover:underline" href="#">Log In</a></p>
+</div>
+</section>
+<!-- Visual Footer / Compliance -->
+<footer class="mt-auto w-full text-center">
+<div class="flex items-center justify-center gap-4 mb-4">
+<div class="flex flex-col items-center">
+<div class="h-1 w-8 bg-tertiary-fixed-dim rounded-full mb-1 opacity-40"></div>
+<span class="text-[8px] font-bold text-tertiary-fixed-dim uppercase tracking-[0.2em]">Secure</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="h-1 w-8 bg-primary-container rounded-full mb-1 opacity-40"></div>
+<span class="text-[8px] font-bold text-primary-container uppercase tracking-[0.2em]">Real-time</span>
+</div>
+</div>
+<p class="text-[10px] text-on-secondary-fixed-variant leading-relaxed px-4">
+                By creating an account, you agree to the Silent Architect Protocol and Terms of Sovereign Data.
+            </p>
+</footer>
+</main>
+<!-- Visual Element: Side Accents -->
+<div class="fixed left-0 top-1/2 -translate-y-1/2 w-1 h-32 bg-primary-container/20 rounded-r-full blur-[2px]"></div>
+<div class="fixed right-0 top-1/3 w-1 h-48 bg-tertiary-fixed-dim/20 rounded-l-full blur-[2px]"></div>
+</body></html>
