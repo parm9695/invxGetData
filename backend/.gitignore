@@ -1,0 +1,83 @@
+# ══════════════════════════════════════════════════════════════
+# .gitignore — Thai Stock Research System
+# ══════════════════════════════════════════════════════════════
+
+# ──────────────────────────────────────────
+# Environment / Secrets — ห้าม commit เด็ดขาด
+# ──────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.env
+
+# ──────────────────────────────────────────
+# Root-level dependencies & local data
+# ──────────────────────────────────────────
+node_modules/
+.localdata/
+
+# GCP Service Account Keys
+*.json
+!package.json
+!package-lock.json
+service-account*.json
+sa-key*.json
+gcp-key*.json
+
+# ──────────────────────────────────────────
+# Frontend (Nuxt.js)
+# ──────────────────────────────────────────
+frontend/node_modules/
+frontend/.nuxt/
+frontend/.output/
+frontend/dist/
+frontend/.cache/
+
+# ──────────────────────────────────────────
+# Backend (Go)
+# ──────────────────────────────────────────
+backend/bin/
+backend/*.exe
+backend/*.test
+
+# ──────────────────────────────────────────
+# Python Worker
+# ──────────────────────────────────────────
+workers/__pycache__/
+workers/*.pyc
+workers/*.pyo
+workers/.venv/
+workers/venv/
+workers/celerybeat-schedule
+workers/celerybeat.pid
+
+# ──────────────────────────────────────────
+# Data / Excel files — ไม่เก็บไฟล์จริงใน repo
+# ──────────────────────────────────────────
+data/input/*.xlsx
+data/input/*.xls
+data/output/*.xlsx
+data/output/*.xls
+
+# ──────────────────────────────────────────
+# OS / Editor
+# ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ──────────────────────────────────────────
+# Logs
+# ──────────────────────────────────────────
+*.log
+logs/
+
+# ──────────────────────────────────────────
+# Local tooling / IDE
+# ──────────────────────────────────────────
+.claude/
+.qodo/
+.mcp.json
